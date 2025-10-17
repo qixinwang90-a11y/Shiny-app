@@ -1,6 +1,7 @@
-Package Installation in R
+# Package Installation in R
 
-# Install BiocManager
+
+# Install helper managers
 if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
 
 # Define the package list (duplicates and base packages removed)
@@ -9,7 +10,7 @@ packages <- c(
   "pheatmap", "reshape2", "ggpubr", "matrixStats", "RColorBrewer", "caret", "ggraph",
   "igraph", "corrr", "tidyr", "stringr", "tidyverse", "ggsci", "patchwork", "scales",
   "rstatix", "writexl", "viridis", "vip", "extrafont", "circlize", "gridExtra",
-  "Hmisc", "DMwR2", "shinycssloaders", "remotes"
+  "Hmisc", "DMwR2", "shinycssloaders", "remotes","shinythemes", "bslib"
 )
 # Bioconductor packages
 Bioconductor_pkgs <- c("ropls", "GeneNet", "ComplexHeatmap")
@@ -29,16 +30,18 @@ for (pkg in Bioconductor_pkgs) {
 library(remotes)
 remotes::install_version("shiny", version = "1.10.0", repos = "http://cran.us.r-project.org")
 
+# Option:Install DMwR2 from github:
+remotes::install_github("pmartinezarbizu/DMwR2")
+
 # Optional: Load all packages after install
 all_packages <- c("shiny","ggplot2", "readxl", "dplyr", "DT", "shinyWidgets", "ggbeeswarm", 
                   "cowplot", "purrr",  "pheatmap", "reshape2", "ggpubr", "matrixStats", 
                   "RColorBrewer", "caret", "ggraph",  "igraph", "corrr", "tidyr", "stringr", 
                   "tidyverse", "ggsci", "patchwork", "scales",  "rstatix", "writexl", 
                   "viridis", "vip", "extrafont", "circlize", "gridExtra",  "Hmisc", "DMwR2", 
-                  "shinycssloaders", "remotes", "ropls", "GeneNet", "ComplexHeatmap")
+                  "shinycssloaders", "remotes", "ropls", "GeneNet", "ComplexHeatmap","shinythemes", "bslib")
 cran_missing_final <- setdiff(all_packages, rownames(installed.packages()))
 print(cran_missing_final)
 
-#if DMwR is still existed Run:
-remotes::install_github("pmartinezarbizu/DMwR2")
-invisible(lapply(all_packages, library, character.only = TRUE))
+
+
